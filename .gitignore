@@ -11,3 +11,6 @@ thumbs.db
 
 *.mp3
 
+
+# Keep the TTS demo audio in the repo
+!demo-tts.mp3
