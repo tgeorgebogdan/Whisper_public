@@ -122,6 +122,30 @@ result = whisper.decode(model, mel, options)
 print(result.text)
 ```
 
+## Text to MP3 (TTS)
+
+Whisper itself only does speech-to-text. This repo also includes a small helper that does the reverse (text → MP3) via [edge-tts](https://github.com/rany2/edge-tts):
+
+```bash
+pip install edge-tts
+python text_to_mp3.py "Salut, aceasta este o demonstratie." -o demo.mp3
+```
+
+Useful options:
+
+```bash
+# English voice
+python text_to_mp3.py "Hello from Whisper helpers." -o hello.mp3 -v en-US-JennyNeural
+
+# Read from a file
+python text_to_mp3.py -f script.txt -o narration.mp3
+
+# List Romanian voices
+python text_to_mp3.py --list-voices -v ro-RO
+```
+
+Default voice is `ro-RO-AlinaNeural`.
+
 ## License
 
 The code and the model weights of Whisper are released under the MIT License. See [LICENSE](LICENSE) for further details.
